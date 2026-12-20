@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -29,6 +29,8 @@ import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.PermanentDrawerSheet
 import androidx.compose.material3.PermanentNavigationDrawer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
 
@@ -40,6 +42,7 @@ internal fun MenzaModalDrawer(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val drawerContent = remember { movableContentOf { drawerContent() } }
     ModalNavigationDrawer(
         modifier = modifier,
         drawerState = drawerState,
@@ -81,6 +84,7 @@ internal fun MenzaDismissibleDrawer(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val drawerContent = remember { movableContentOf { drawerContent() } }
     DismissibleNavigationDrawer(
         modifier = modifier,
         drawerState = drawerState,

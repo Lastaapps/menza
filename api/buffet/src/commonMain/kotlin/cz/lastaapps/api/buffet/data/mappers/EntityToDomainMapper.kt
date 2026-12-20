@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -28,6 +28,7 @@ import cz.lastaapps.api.core.domain.model.WeekDishCategory
 import cz.lastaapps.api.core.domain.model.dish.Dish
 import cz.lastaapps.api.core.domain.model.dish.DishCategory
 import cz.lastaapps.api.core.domain.model.dish.DishID
+import cz.lastaapps.core.util.extensions.CET
 import cz.lastaapps.core.util.extensions.findDayOfWeek
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -55,7 +56,7 @@ internal fun List<DishEntity>.toDomainDays(menzaType: MenzaType.Buffet): List<Pa
                             dishList =
                                 dishes
                                     .map { dish ->
-                                        // each dish has it's own category
+                                        // each dish has its own category
                                         Dish(
                                             menzaType,
                                             id = DishID(dish.name),
@@ -75,44 +76,42 @@ internal fun List<DishEntity>.toDomainDays(menzaType: MenzaType.Buffet): List<Pa
                     }
         }
 
-internal fun List<DishEntity>.toDomainWeek(
-    clock: Clock,
-    timeZone: TimeZone = TimeZone.currentSystemDefault(),
-) = groupBy { it.dayOfWeek }
-    .entries
-    .sortedBy { it.key }
-    .map { (dayOfWeek, dayDishList) ->
-        val monday =
-            clock
-                .now()
-                .toLocalDateTime(timeZone)
-                .date
-                .findDayOfWeek(DayOfWeek.SATURDAY)
-                .plus(2, DateTimeUnit.DAY)
+internal fun List<DishEntity>.toDomainWeek(clock: Clock) =
+    groupBy { it.dayOfWeek }
+        .entries
+        .sortedBy { it.key }
+        .map { (dayOfWeek, dayDishList) ->
+            val monday =
+                clock
+                    .now()
+                    .toLocalDateTime(TimeZone.CET)
+                    .date
+                    .findDayOfWeek(DayOfWeek.SATURDAY)
+                    .plus(2, DateTimeUnit.DAY)
 
-        val offset = dayOfWeek.isoDayNumber - DayOfWeek.MONDAY.isoDayNumber
-        val date = monday.plus(offset, DateTimeUnit.DAY)
+            val offset = dayOfWeek.isoDayNumber - DayOfWeek.MONDAY.isoDayNumber
+            val date = monday.plus(offset, DateTimeUnit.DAY)
 
-        WeekDayDish(
-            date = date,
-            categories =
-                dayDishList
-                    .groupBy { it.type }
-                    .map { (type, dishes) ->
-                        WeekDishCategory(
-                            name = type,
-                            dishList =
-                                dishes
-                                    .map { dish ->
-                                        // each dish has it's own category
-                                        WeekDish(
-                                            name = dish.name,
-                                            amount = null,
-                                            priceNormal = dish.price.toFloat(),
-                                            priceDiscounted = null,
-                                        )
-                                    }.toPersistentList(),
-                        )
-                    }.toImmutableList(),
-        )
-    }.toImmutableList()
+            WeekDayDish(
+                date = date,
+                categories =
+                    dayDishList
+                        .groupBy { it.type }
+                        .map { (type, dishes) ->
+                            WeekDishCategory(
+                                name = type,
+                                dishList =
+                                    dishes
+                                        .map { dish ->
+                                            // each dish has it's own category
+                                            WeekDish(
+                                                name = dish.name,
+                                                amount = null,
+                                                priceNormal = dish.price.toFloat(),
+                                                priceDiscounted = null,
+                                            )
+                                        }.toPersistentList(),
+                            )
+                        }.toImmutableList(),
+            )
+        }.toImmutableList()

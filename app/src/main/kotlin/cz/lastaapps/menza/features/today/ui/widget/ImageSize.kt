@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -34,11 +34,9 @@ import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -59,8 +57,6 @@ internal fun ImageSizeSetting(
     onProgressChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var uiProgress by remember(progress) { mutableFloatStateOf(progress) }
-
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -76,12 +72,19 @@ internal fun ImageSizeSetting(
 
         val interactionSource = remember { MutableInteractionSource() }
         val contentDescription = stringResource(R.string.settings_image_size_title)
+
+        val sliderState =
+            rememberSliderState(
+                progress,
+                steps = (10 * (IMAGE_SIZE_MAX - IMAGE_SIZE_MIN)).toInt() + -1,
+                trackRange = IMAGE_SIZE_MIN..IMAGE_SIZE_MAX,
+            )
         Slider(
-            value = uiProgress,
-            onValueChange = { uiProgress = it },
-            onValueChangeFinished = { onProgressChange(uiProgress) },
-            valueRange = IMAGE_SIZE_MIN..IMAGE_SIZE_MAX,
-            steps = (10 * (IMAGE_SIZE_MAX - IMAGE_SIZE_MIN)).toInt() + -1,
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+            },
+            onValueChangeFinished = { onProgressChange(sliderState.value) },
             modifier =
                 Modifier
                     .fillMaxWidth()

@@ -34,11 +34,9 @@ import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -71,17 +69,19 @@ internal fun BalanceThresholdSlider(
             Text(threshold.thresholdText())
         }
 
-        var localThreshold by remember(threshold) { mutableFloatStateOf(threshold.toFloat()) }
-
         val interactionSource = remember { MutableInteractionSource() }
 
+        val sliderState =
+            rememberSliderState(
+                threshold.toFloat(),
+                steps = 420 / 10 - 1,
+                trackRange = 0f..420f,
+            )
         Slider(
-            value = localThreshold,
-            onValueChange = { localThreshold = it },
-            onValueChangeFinished = { onThreshold(localThreshold.roundToInt()) },
+            state = sliderState,
+            onValueChange = { sliderState.value = it },
+            onValueChangeFinished = { onThreshold(sliderState.value.roundToInt()) },
             modifier = Modifier.padding(horizontal = Padding.Tiny),
-            valueRange = 0f..420f,
-            steps = 420 / 10 - 1,
             interactionSource = interactionSource,
             thumb = {
                 Label(

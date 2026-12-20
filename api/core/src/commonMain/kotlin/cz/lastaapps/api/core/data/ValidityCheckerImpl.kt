@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -79,7 +80,7 @@ internal class ValidityCheckerImpl
                         .toLocalDateTime(timeZone)
                         .date
                         .atMidnight()
-                        .toInstant(timeZone)
+                        .toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
                 }
             return isUpdatedSince(key, today).distinctUntilChanged()
         }

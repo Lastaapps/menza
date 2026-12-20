@@ -1,45 +1,47 @@
 [versions]
 aboutLibraries = "15.3.0"
-android-gradle = "9.5.1"
-androidx-activity = "1.13.0"
-androidx-compose = "1.12.1"
+android-gradle = "9.5.3"
+androidx-activity = "1.13.1"
+androidx-compose = "1.13.1"
 androidx-compose-icons = "1.7.8"
-androidx-compose-material3 = "1.4.0"
-androidx-lifecycle = "2.11.0"
+androidx-compose-material3 = "1.5.0"
+androidx-lifecycle = "2.11.1"
 androidx-test = "1.7.0"
-coil = "3.6.3"
-decompose = "3.6.2"
+coil = "3.7.0"
+decompose = "3.7.0"
 detekt = "1.23.8"
 espresso = "3.7.0"
-google-ksp = "2.3.14"
+google-ksp = "2.3.16"
 # @keep
 java-jvmTarget = "21"
 junit = "4.13.2"
 junit5-bom = "6.1.3"
 junitVersion = "1.3.0"
-kermit = "2.2.0"
+kermit = "2.2.1"
 koin = "4.2.2"
 koin-annotations = "4.2.2"
-kotest = "6.2.7"
+kotest = "6.3.0"
 kotest-arrow = "2.0.0"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 # @keep
 kotlin-api = "2.4"
 # @keep
 kotlin-language = "2.4"
 kotlinx-atomicfu = "0.33.0"
 kotlinx-coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
 # https://mrmans0n.github.io/compose-rules/
-ktlintComposeRules = "0.6.8"
+ktlintComposeRules = "0.7.0"
 # https://github.com/JLLeitschuh/ktlint-gradle
-ktlintGradle = "14.2.0"
-# https://pinterest.github.io/ktlint/latest/
+ktlintGradle = "15.0.1"
 # @keep
-ktlintJar = "1.8.0"
-ktor = "3.6.1"
+# https://github.com/ktlint/ktlint/releases
+ktlintJar = "2.0.0"
+ktor = "3.6.3"
 org-jetbrains-kotlin = "2.1.10"
 russhwolf-settings = "1.3.0"
-sdk-compile = "37"
+sdk-compile-major = "37"
+sdk-compile-minor = "2"
 sdk-min = "24"
 sdk-target = "37"
 shadow = "8.1.1"
@@ -68,7 +70,7 @@ androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "androi
 androidx-compose-ui-util = { module = "androidx.compose.ui:ui-util", version.ref = "androidx-compose" }
 androidx-constraintlayout-compose = "androidx.constraintlayout:constraintlayout-compose:1.1.2"
 androidx-constraintlayout-views = "androidx.constraintlayout:constraintlayout:2.2.2"
-androidx-core = "androidx.core:core-ktx:1.19.1"
+androidx-core = "androidx.core:core-ktx:1.20.0"
 androidx-datastore = "androidx.datastore:datastore-preferences:1.3.0"
 androidx-documentFile = "androidx.documentfile:documentfile:1.1.0"
 androidx-emoji2-core = "androidx.emoji2:emoji2:1.7.0"
@@ -88,7 +90,7 @@ androidx-tracing = "androidx.tracing:tracing-ktx:2.0.5"
 androidx-vectorDrawables = "androidx.vectordrawable:vectordrawable:1.2.0"
 androidx-windowManager = "androidx.window:window:1.5.1"
 androidx-work = "androidx.work:work-runtime-ktx:2.12.0"
-arrowkt-bom = "io.arrow-kt:arrow-stack:2.3.0.1"
+arrowkt-bom = "io.arrow-kt:arrow-stack:2.4.0"
 arrowkt-core = { module = "io.arrow-kt:arrow-core" }
 arrowkt-fx-coroutines = { module = "io.arrow-kt:arrow-fx-coroutines" }
 arrowkt-fx-stm = { module = "io.arrow-kt:arrow-fx-stm" }
@@ -149,11 +151,11 @@ kotlin-test-jUnit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5" }
 kotlinx-atomicfu = { module = "org.jetbrains.kotlinx:atomicfu", version.ref = "kotlinx-atomicfu" }
 kotlinx-collection = "org.jetbrains.kotlinx:kotlinx-collections-immutable:0.5.2"
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
-kotlinx-coroutines-common = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-atomicfu" }
+kotlinx-coroutines-common = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
-kotlinx-dateTime = "org.jetbrains.kotlinx:kotlinx-datetime:0.8.0"
-kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-atomicfu" }
+kotlinx-dateTime = "org.jetbrains.kotlinx:kotlinx-datetime:0.9.0"
+kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 ktlint-compose-rules = { module = "io.nlopez.compose.rules:ktlint", version.ref = "ktlintComposeRules" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth", version.ref = "ktor" }
 ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
@@ -235,7 +237,7 @@ aboutLibraries = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "abo
 android-application = { id = "com.android.application", version.ref = "android-gradle" }
 android-library-kmp = { id = "com.android.kotlin.multiplatform.library", version.ref = "android-gradle" }
 android-library-platform = { id = "com.android.library", version.ref = "android-gradle" }
-buildKonfig = "com.codingfeline.buildkonfig:0.24.0"
+buildKonfig = "com.codingfeline.buildkonfig:0.24.1"
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 google-ksp = { id = "com.google.devtools.ksp", version.ref = "google-ksp" }
 java-kotlin = { id = "kotlin" }
@@ -243,10 +245,10 @@ java-library = { id = "java-library" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-atomicfu = { id = "org.jetbrains.kotlin.plugin.atomicfu", version.ref = "kotlin" }
 kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-kotlin-jvm = "org.jetbrains.kotlin.jvm:2.4.21"
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
-kotlin-serialization = "org.jetbrains.kotlin.plugin.serialization:2.4.21"
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
 lastaapps-android-app = "android-app-convention:none"
 lastaapps-android-library = "android-library-convention:none"

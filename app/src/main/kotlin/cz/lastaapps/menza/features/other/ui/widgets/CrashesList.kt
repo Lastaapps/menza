@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -52,7 +52,7 @@ import cz.lastaapps.menza.features.other.ui.dialog.sendReport
 import cz.lastaapps.menza.features.panels.crashreport.ui.CrashesViewModel
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext.System
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -163,7 +163,7 @@ private fun CrashItem(
                     stringResource(
                         R.string.crash_date_title,
                         crash.date
-                            .toLocalDateTime(TimeZone.currentSystemDefault())
+                            .toLocalDateTime(System.currentTimeZone())
                             .format(LocalDateTime.Formats.ISO),
                     ),
                 )

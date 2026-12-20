@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -62,6 +62,8 @@ import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext.System
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -82,7 +84,7 @@ internal class DishLogicImpl(
                 .date
                 .findDayOfWeek(DayOfWeek.SATURDAY)
                 .let { LocalDateTime(it, LocalTime(12, 0)) }
-                .toInstant(TimeZone.CET)
+                .toInstant(TimeZone.CET, TransitionHandler.USE_OFFSET_BEFORE)
         }
 
     private val validityKey = ValidityKey.buffetDish()
@@ -97,7 +99,7 @@ internal class DishLogicImpl(
                 buffet = type,
                 clock
                     .now()
-                    .toLocalDateTime(TimeZone.currentSystemDefault())
+                    .toLocalDateTime(System.currentTimeZone())
                     .date.dayOfWeek,
             ).asFlow()
             .mapToList(Dispatchers.IO)

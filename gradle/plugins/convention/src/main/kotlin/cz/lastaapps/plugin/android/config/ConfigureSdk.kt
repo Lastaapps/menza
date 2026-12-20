@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -20,6 +20,7 @@
 package cz.lastaapps.plugin.android.config
 
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.CompileSdkSpec
 import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryExtension
 import cz.lastaapps.plugin.extensions.coreLibraryDesugaring
 import cz.lastaapps.plugin.extensions.libs
@@ -28,7 +29,7 @@ import org.gradle.kotlin.dsl.dependencies
 
 context(p: Project)
 internal fun CommonExtension.configureAndroidOnlyModule() {
-    compileSdk = p.getCompileSdk()
+    compileSdk { this.configure() }
 
     compileOptions.isCoreLibraryDesugaringEnabled = true
     defaultConfig.minSdk = p.getMinSdk()
@@ -41,7 +42,8 @@ internal fun CommonExtension.configureAndroidOnlyModule() {
 
 context(p: Project)
 internal fun KotlinMultiplatformAndroidLibraryExtension.configureAndroidKMPModule() {
-    compileSdk = p.getCompileSdk()
+    compileSdk { this.configure() }
+
     minSdk = p.getMinSdk()
 
     // minification is not enabled as it's the responsibility of the app module
@@ -52,10 +54,21 @@ internal fun KotlinMultiplatformAndroidLibraryExtension.configureAndroidKMPModul
     }
 }
 
-private fun Project.getCompileSdk() =
-    libs.versions.sdk.compile
-        .get()
-        .toInt()
+context(p: Project)
+private fun CompileSdkSpec.configure() {
+    val major =
+        p.libs.versions.sdk.compile.major
+            .get()
+            .toInt()
+    val minor =
+        p.libs.versions.sdk.compile.minor
+            .get()
+            .toInt()
+    this.version =
+        this.release(major) {
+            this.minorApiLevel = minor
+        }
+}
 
 private fun Project.getMinSdk() =
     libs.versions.sdk.min

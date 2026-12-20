@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -39,10 +39,8 @@ object CrashAdapter {
                 LocalDateTime.Formats.ISO
                     .parse(databaseValue)
                     .toInstant(TimeZone.UTC)
-            // ZonedDateTime.of(LocalDateTime.parse(databaseValue, format), ZoneId.of("UTC"))
 
             override fun encode(value: Instant): String = LocalDateTime.Formats.ISO.format(value.toLocalDateTime(TimeZone.UTC))
-            // value.withZoneSameInstant(ZoneId.of("UTC")).toLocalDateTime().format(format)
         }
     val severityAdapter =
         object : ColumnAdapter<ErrorSeverity, Long> {

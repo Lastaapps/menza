@@ -27,11 +27,6 @@ plugins {
 android {
     namespace = "cz.lastaapps.menza"
 
-    compileSdk =
-        libs.versions.sdk.compile
-            .get()
-            .toInt()
-
     defaultConfig {
         applicationId = "cz.lastaapps.menza"
 
@@ -47,6 +42,17 @@ android {
             libs.versions.sdk.target
                 .get()
                 .toInt()
+        compileSdk {
+            val major =
+                libs.versions.sdk.compile.major
+                    .get()
+                    .toInt()
+            val minor =
+                libs.versions.sdk.compile.minor
+                    .get()
+                    .toInt()
+            version = release(major) { minorApiLevel = minor }
+        }
     }
 
     packaging {
@@ -97,5 +103,5 @@ dependencies {
     implementation(libs.ktor.client.core)
     // required by ktor internally (release only)
     // noinspection UseTomlInstead
-    implementation("org.slf4j:slf4j-simple:2.0.17")
+    implementation("org.slf4j:slf4j-simple:2.0.20")
 }

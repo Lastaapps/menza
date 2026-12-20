@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -27,12 +27,13 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext.System
 import kotlinx.datetime.minus
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
-val TimeZone.Companion.CET get() = TimeZone.of("Europe/Prague")
+val TimeZone.Companion.CET get() = System.get("Europe/Prague")
 val LocalTime.Companion.MIDNIGHT get() = LocalTime.fromSecondOfDay(0)
 
 fun LocalDate.atMidnight() = LocalDateTime(this, LocalTime.MIDNIGHT)

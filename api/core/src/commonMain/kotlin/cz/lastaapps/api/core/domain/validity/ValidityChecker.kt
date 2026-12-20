@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 import kotlin.time.Duration
 import kotlin.time.Instant
@@ -73,4 +74,10 @@ fun ValidityChecker.isUpdatedSince(
     key: ValidityKey,
     date: Flow<LocalDate>,
     zone: TimeZone = TimeZone.CET,
-): Flow<Boolean> = isUpdatedSince(key, date.map { it.atMidnight().toInstant(zone) })
+): Flow<Boolean> =
+    isUpdatedSince(
+        key,
+        date.map {
+            it.atMidnight().toInstant(zone, TransitionHandler.USE_OFFSET_BEFORE)
+        },
+    )

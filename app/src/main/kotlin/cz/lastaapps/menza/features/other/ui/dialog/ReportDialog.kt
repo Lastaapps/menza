@@ -66,7 +66,7 @@ import cz.lastaapps.menza.features.other.ui.dialog.ReportMode.GitHub
 import cz.lastaapps.menza.features.other.ui.dialog.ReportMode.Matrix
 import cz.lastaapps.menza.features.other.ui.dialog.ReportMode.Telegram
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext.System
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -255,7 +255,7 @@ fun sendReport(
         |
         |"Internal app problem"
         |${
-            Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+            Clock.System.now().toLocalDateTime(System.currentTimeZone())
                 .format(LocalDateTime.Formats.ISO)
         }
         |$errorText
@@ -287,7 +287,7 @@ fun sendReport(
             }
         }
         |${
-            crash.date.toLocalDateTime(TimeZone.currentSystemDefault())
+            crash.date.toLocalDateTime(System.currentTimeZone())
                 .format(LocalDateTime.Formats.ISO)
         }
         |${crash.message}
