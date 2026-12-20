@@ -239,12 +239,13 @@ private fun DishItem(
         colors = appCardColors(MaterialTheme.colorScheme.primaryContainer),
         shape = MaterialTheme.shapes.large,
         modifier =
-            modifier.sharedBounds(
-                scopes,
-                dishContainerKey(dish.id),
-                resizeMode = ResizeMode.RemeasureToBounds,
-                // clipInOverlayDuringTransitionShape = MaterialTheme.shapes.large,
-            ),
+            modifier
+                .sharedBounds(
+                    scopes,
+                    dishContainerKey(dish.id),
+                    resizeMode = ResizeMode.RemeasureToBounds,
+                    // clipInOverlayDuringTransitionShape = MaterialTheme.shapes.large,
+                ).dishItemSemantics(dish, userSettings),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(Padding.Tiny),

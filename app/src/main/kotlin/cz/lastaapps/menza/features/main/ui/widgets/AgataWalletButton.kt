@@ -52,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import arrow.core.None
 import arrow.core.Option
@@ -84,7 +85,7 @@ internal fun AgataWalletButton(
         onReload = viewModel::refresh,
         onOpenWeb = viewModel::onOpenWeb,
         onLogout = viewModel::logout,
-        modifier = modifier,
+        modifier = modifier.semantics(mergeDescendants = true) {},
     )
 }
 

@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -125,6 +126,7 @@ internal fun SettingsScreen(
                     append(", ")
                     append(appSettings.darkMode.name())
                 },
+            role = Role.Button,
             onClick = onChooseTheme,
         )
 
@@ -140,6 +142,7 @@ internal fun SettingsScreen(
         SettingsItem(
             title = stringResource(id = R.string.settings_language_title),
             subtitle = stringResource(id = R.string.settings_language_subtitle),
+            role = Role.Button,
             onClick = onChooseDishLanguage,
         )
 
@@ -194,6 +197,7 @@ internal fun SettingsScreen(
             SettingsItem(
                 title = stringResource(id = R.string.settings_about_title),
                 subtitle = stringResource(id = R.string.settings_about_subtitle),
+                role = Role.Button,
                 onClick = onAboutClick,
             )
         }
@@ -224,6 +228,7 @@ private fun ColumnScope.InitialBehaviourSelector(
     SettingsItem(
         title = stringResource(id = R.string.settings_init_menza_title),
         subtitle = initialMenzaBehaviour.name(),
+        role = Role.Button,
         onClick = { initDialogVisible = true },
     )
 
@@ -251,6 +256,7 @@ private fun ColumnScope.InitialBehaviourSelector(
             subtitle =
                 selectedMenza?.name
                     ?: stringResource(id = R.string.settings_init_menza_select_placeholder),
+            role = Role.Button,
             onClick = { selectDialogVisible = true },
         )
     }
@@ -279,10 +285,11 @@ private fun ColumnScope.CurrencySelector(
         title = stringResource(id = R.string.settings_currency_title),
         subtitle =
             currentCurrency
-                .name()
+                .longName()
                 .let { name ->
                     currentCurrency.disclaimer()?.let { "$name – $it" } ?: name
                 },
+        role = Role.Button,
         onClick = { dialogVisible = true },
     )
 
@@ -290,7 +297,7 @@ private fun ColumnScope.CurrencySelector(
         val items =
             Currency.entries
                 .drop(1)
-                .map { it to it.name() }
+                .map { it to it.longName() }
                 .toImmutableList()
 
         ChooseFromDialog(
@@ -304,13 +311,13 @@ private fun ColumnScope.CurrencySelector(
 }
 
 @Composable
-private fun Currency.name() =
+private fun Currency.longName() =
     when (this) {
         Currency.NONE -> ""
-        Currency.CZK -> stringResource(id = R.string.settings_currency_name_czech)
-        Currency.BEER -> stringResource(id = R.string.settings_currency_name_beer)
-        Currency.EUR -> stringResource(id = R.string.settings_currency_name_eur)
-        Currency.USD -> stringResource(id = R.string.settings_currency_name_usd)
+        Currency.CZK -> stringResource(id = R.string.currency_name_long_czech)
+        Currency.BEER -> stringResource(id = R.string.currency_name_long_beer)
+        Currency.EUR -> stringResource(id = R.string.currency_name_long_eur)
+        Currency.USD -> stringResource(id = R.string.currency_name_long_usd)
     }
 
 @Composable

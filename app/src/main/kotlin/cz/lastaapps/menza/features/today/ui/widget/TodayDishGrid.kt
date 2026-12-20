@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -216,12 +216,13 @@ private fun DishItem(
         colors = appCardColors(MaterialTheme.colorScheme.primaryContainer),
         shape = MaterialTheme.shapes.large,
         modifier =
-            modifier.sharedContainer(
-                scopes,
-                dishContainerKey(dish.id),
-                resizeMode = ResizeMode.RemeasureToBounds,
-                clipInOverlayDuringTransitionShape = MaterialTheme.shapes.large,
-            ),
+            modifier
+                .sharedContainer(
+                    scopes,
+                    dishContainerKey(dish.id),
+                    resizeMode = ResizeMode.RemeasureToBounds,
+                    clipInOverlayDuringTransitionShape = MaterialTheme.shapes.large,
+                ).dishItemSemantics(dish, userSettings),
     ) {
         Column(
             modifier = Modifier.padding(Padding.MidSmall),

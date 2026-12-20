@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -87,10 +87,10 @@ data class Dish(
                 id = DishID.testing(),
                 language = Czech,
                 amount = null,
-                name = "Univerzální hnědá omáčka s kedlíkem",
+                name = "Univerzální hnědá omáčka s knedlíkem",
                 priceDiscounted = 42.0f,
                 priceNormal = 69.0f,
-                allergens = persistentListOf(1, 2, 3),
+                allergens = persistentListOf(),
                 photoLink = "https://agata.suz.cvut.cz/jidelnicky/showfotoG.php?clPodsystem=1&xFile=IMG-20240712075000098.jpg",
                 pictogram = persistentListOf(),
                 servingPlaces =

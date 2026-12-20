@@ -53,6 +53,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
@@ -213,8 +216,14 @@ private fun RatingOverview(
     onRating: () -> Unit,
     modifier: Modifier = Modifier,
 ) = Column(modifier = modifier) {
+    val clickToRateStr = stringResource(R.string.rating_click_to_rate)
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .semantics {
+                    onClick(clickToRateStr, null)
+                },
         onClick = { onRating() },
     ) {
         Column(
@@ -313,11 +322,12 @@ private fun RatingOverview(
     }
 
     Text(
-        stringResource(R.string.rating_click_to_rate),
+        clickToRateStr,
         modifier =
             Modifier
                 .align(Alignment.End)
-                .padding(top = Padding.Tiny, end = Padding.MidSmall),
+                .padding(top = Padding.Tiny, end = Padding.MidSmall)
+                .semantics { hideFromAccessibility() },
         style =
             MaterialTheme.typography.bodySmall
                 .run { copy(fontSize = fontSize * 0.9f) },

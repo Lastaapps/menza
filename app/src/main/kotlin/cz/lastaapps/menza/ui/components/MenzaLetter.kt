@@ -1,5 +1,5 @@
 /*
- *    Copyright 2024, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import cz.lastaapps.api.core.domain.model.Menza
 import cz.lastaapps.menza.ui.theme.MenzaColors
@@ -42,7 +43,9 @@ fun MenzaLetter(
     val size = 32.dp
 
     Box(
-        modifier.size(size),
+        modifier
+            .size(size)
+            .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
         Canvas(modifier = Modifier.size(size)) {

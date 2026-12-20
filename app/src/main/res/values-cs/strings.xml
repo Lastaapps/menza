@@ -139,10 +139,6 @@
     <string name="settings_init_menza_select_placeholder">Zatím prázdno</string>
     <string name="settings_currency_title">Měna</string>
     <string name="settings_currency_dialog_title">Zvolte měnu</string>
-    <string name="settings_currency_name_czech">Česká koruna CZK</string>
-    <string name="settings_currency_name_beer">Pivečko</string>
-    <string name="settings_currency_name_eur">Euro EUR</string>
-    <string name="settings_currency_name_usd">Americký dolar USD</string>
     <string name="settings_currency_disclaimer_desitka">cena Radegasta 12° na Strahovské Desítce (%1$d Kč)</string>
     <string name="settings_currency_disclaimer_conversion">dle kurzů České národní banky minulého roku</string>
     <string name="settings_reload_title">Kompletní přenačtení dat</string>
@@ -166,6 +162,14 @@
     <string name="settings_theme_app_ctu">ČVUT</string>
     <string name="settings_theme_app_uwu">UwU</string>
     <string name="settings_theme_app_kitty">Koťátka</string>
+    <string name="currency_name_long_czech">Česká koruna CZK</string>
+    <string name="currency_name_long_beer">Pivečko</string>
+    <string name="currency_name_long_eur">Euro EUR</string>
+    <string name="currency_name_long_usd">Americký dolar USD</string>
+    <string name="currency_name_short_czech">Kč</string>
+    <string name="currency_name_short_beer">Pivo</string>
+    <string name="currency_name_short_eur">€</string>
+    <string name="currency_name_short_usd">$</string>
     <string name="panel_price_title">Typ ceny</string>
     <string name="panel_price_description">Jaké ceny se mají zobrazovat?</string>
     <string name="panel_price_discounted">Zlevněné</string>
@@ -225,6 +229,10 @@
     <string name="today_list_mode_carousel">Pásy</string>
     <string name="today_list_stable_row">Stabilní výška řádky</string>
     <string name="today_list_category_other">Další (server odeslal špatná data)</string>
+    <string name="today_list_item_semantic_rating_label">hodnocení</string>
+    <string name="today_list_item_semantic_rating_star">hvězdiček</string>
+    <string name="today_list_item_semantic_allergens_label">alergeny</string>
+    <string name="today_list_item_semantic_allergens_none">žádné alergeny</string>
     <string name="today_experimental_cafeteria">Experimentální menza - nemusí fungovat správně. Prosím, hlašte chyby v nastavení.</string>
     <string name="today_list_video_fab_content_description">Živý záznam z kamery</string>
     <string name="today_list_video_title">Živý záznam z kamery</string>

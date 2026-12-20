@@ -57,7 +57,7 @@ inline fun Dish.key(category: DishCategory?) =
 
 fun Dish.getPrice(
     type: PriceType,
-    currency: Currency = Currency.CZK,
+    currency: Currency,
 ) = when (type) {
     Discounted -> priceDiscounted ?: priceNormal
     Normal -> priceNormal
@@ -99,6 +99,16 @@ fun Float.formatPrice() =
         "%.0f".format(this)
     } else {
         "%.2f".format(this)
+    }
+
+@Composable
+fun Currency.shortName() =
+    when (this) {
+        Currency.NONE -> ""
+        Currency.CZK -> stringResource(id = R.string.currency_name_short_czech)
+        Currency.BEER -> stringResource(id = R.string.currency_name_short_beer)
+        Currency.EUR -> stringResource(id = R.string.currency_name_short_eur)
+        Currency.USD -> stringResource(id = R.string.currency_name_short_usd)
     }
 
 @Composable

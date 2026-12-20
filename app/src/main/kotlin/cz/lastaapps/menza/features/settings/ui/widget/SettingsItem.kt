@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -27,6 +27,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import cz.lastaapps.menza.ui.theme.Padding
 import cz.lastaapps.menza.ui.util.PreviewWrapper
@@ -36,11 +37,13 @@ import cz.lastaapps.menza.ui.util.WrapClick
 internal fun SettingsItem(
     title: String,
     subtitle: String,
+    role: Role,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) = WrapClick(
-    onClick = onClick,
     modifier = modifier,
+    onClick = onClick,
+    role = role,
     padding = SettingsTokens.itemPadding,
 ) {
     SettingsLabels(
@@ -57,8 +60,9 @@ internal fun SettingsSwitch(
     onCheck: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) = WrapClick(
-    onClick = { onCheck(!isChecked) },
     modifier = modifier,
+    onClick = { onCheck(!isChecked) },
+    role = Role.Switch,
     padding = SettingsTokens.itemPadding,
 ) {
     Row(
@@ -72,7 +76,7 @@ internal fun SettingsSwitch(
         )
         Switch(
             checked = isChecked,
-            onCheckedChange = onCheck,
+            onCheckedChange = null,
         )
     }
 }
@@ -101,11 +105,13 @@ private fun SettingsItemPreview() =
         SettingsItem(
             title = "Title title",
             subtitle = "This is a description, idk what more to add...",
+            role = Role.Button,
             onClick = {},
         )
         SettingsItem(
             title = "Title title",
             subtitle = "This is a description, idk what more to add let's make it even longer so we can wrap.",
+            role = Role.Button,
             onClick = {},
         )
         SettingsSwitch(

@@ -1,5 +1,5 @@
 /*
- *    Copyright 2024, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -38,9 +38,10 @@ internal fun MenzaNavigationBar(
         NavItem.entries.forEach { item ->
             val showBadge = item == NavItem.Settings && !settingsEverOpened
 
+            val label = stringResource(item.label)
             NavigationBarItem(
-                icon = { BadgeIcon(item.icon, showBadge) },
-                label = { Text(stringResource(item.label)) },
+                icon = { BadgeIcon(item.icon, showBadge, label) },
+                label = { Text(label) },
                 selected = item == selectedItem,
                 onClick = { onNavItem(item) },
                 alwaysShowLabel = false,

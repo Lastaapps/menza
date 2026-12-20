@@ -1,5 +1,5 @@
 /*
- *    Copyright 2024, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -30,13 +30,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 fun BadgeIcon(
     icon: ImageVector,
     showBadge: Boolean,
+    contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
     if (showBadge) {
         BadgedBox(badge = { Badge {} }, modifier = modifier) {
-            Icon(icon, null)
+            Icon(icon, contentDescription)
         }
     } else {
-        Icon(icon, null, modifier = modifier)
+        Icon(icon, contentDescription, modifier = modifier)
     }
 }

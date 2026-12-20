@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025, Petr Laštovička as Lasta apps, All rights reserved
+ *    Copyright 2026, Petr Laštovička as Lasta apps, All rights reserved
  *
  *     This file is part of Menza.
  *
@@ -50,6 +50,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import cz.lastaapps.api.core.domain.model.Menza
@@ -151,7 +152,8 @@ private fun MenzaList(
                 modifier =
                     Modifier
                         .padding(vertical = Padding.Smaller)
-                        .padding(start = Padding.Medium),
+                        .padding(start = Padding.Medium)
+                        .clearAndSetSemantics {},
             )
         }
 

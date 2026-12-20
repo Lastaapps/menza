@@ -152,10 +152,6 @@
     <string name="settings_init_menza_select_placeholder">None so far</string>
     <string name="settings_currency_title">Currency</string>
     <string name="settings_currency_dialog_title">Choose currency</string>
-    <string name="settings_currency_name_czech">Czech Koruna CZK</string>
-    <string name="settings_currency_name_beer">Czech Beer</string>
-    <string name="settings_currency_name_eur">Euro EUR</string>
-    <string name="settings_currency_name_usd">American Dollar USD</string>
     <string name="settings_currency_disclaimer_desitka">price of Radegast 12° at Desítka Strahov (%1$d Kč)</string>
     <string name="settings_currency_disclaimer_conversion">last year\'s exchange rates of Czech National Bank</string>
     <string name="settings_reload_title">Full data reload</string>
@@ -180,6 +176,15 @@
     <string name="settings_theme_app_ctu">CTU</string>
     <string name="settings_theme_app_uwu">UwU</string>
     <string name="settings_theme_app_kitty">Kitty</string>
+
+    <string name="currency_name_long_czech">Czech Koruna CZK</string>
+    <string name="currency_name_long_beer">Czech Beer</string>
+    <string name="currency_name_long_eur">Euro EUR</string>
+    <string name="currency_name_long_usd">American Dollar USD</string>
+    <string name="currency_name_short_czech">CZK</string>
+    <string name="currency_name_short_beer">Beer</string>
+    <string name="currency_name_short_eur">€</string>
+    <string name="currency_name_short_usd">$</string>
 
     <string name="panel_price_title">Price type</string>
     <string name="panel_price_description">Which prices do you want to see?</string>
@@ -241,6 +246,10 @@
     <string name="today_list_mode_carousel">Carousel</string>
     <string name="today_list_stable_row">Stable row height</string>
     <string name="today_list_category_other">Other (web sent wrong data)</string>
+    <string name="today_list_item_semantic_rating_label">rating</string>
+    <string name="today_list_item_semantic_rating_star">star</string>
+    <string name="today_list_item_semantic_allergens_label">allergens</string>
+    <string name="today_list_item_semantic_allergens_none">no allergens</string>
     <string name="today_experimental_cafeteria">Experimental cafeteria - may not work properly. Please report issues in the settings.</string>
     <string name="today_list_video_fab_content_description">Live Camera feed</string>
     <string name="today_list_video_title">Live Camera feed</string>

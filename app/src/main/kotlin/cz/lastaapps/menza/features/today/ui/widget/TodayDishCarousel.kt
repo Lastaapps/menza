@@ -351,6 +351,7 @@ private fun DishItem(
         modifier =
             modifier
                 .clickable { onDish(dish) }
+                .dishItemSemantics(dish, appSettings)
                 .also {
                     // this is ignored for now
                     it
